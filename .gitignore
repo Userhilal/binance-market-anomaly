@@ -38,3 +38,7 @@ derby.log
 # OS
 .DS_Store
 Thumbs.db
+
+# Spark / Hadoop generated files
+_SUCCESS
+*.crc
