@@ -42,3 +42,13 @@ Thumbs.db
 # Spark / Hadoop generated files
 _SUCCESS
 *.crc
+# Local cloud tooling and refresh outputs
+.cloud-venv/
+monitoring/snapshot.json
+monitoring/convergence-audit.json
+monitoring/forecast-metrics.json
+monitoring/forecast-metrics-1pct.json
+monitoring/verified-holdout*.json
+monitoring/snapshot-1pct.json
+monitoring/stream-health.json
+*.bak-*
