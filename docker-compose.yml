@@ -74,7 +74,9 @@ services:
     image: quay.io/jupyter/pyspark-notebook:spark-4.0.0
     hostname: spark
 
-    pull_policy: never
+    depends_on:
+      kafka:
+        condition: service_healthy
 
     command:
       - start-notebook.py

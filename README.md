@@ -1,42 +1,21 @@
 # Binance Market Monitoring
 
-Real-Time Anomaly Detection and Volatility Forecasting.
+Plateforme Big Data pour BTCUSDT et ETHUSDT : transactions Binance réelles, traitement Spark/Delta, détection d’anomalies et prévision distincte de la volatilité à cinq minutes.
 
-## Project Overview
+```text
+Binance Vision → 12 mois de bougies → qualité/indicateurs → historique Delta
+Binance Spot WebSocket → Python → Kafka → Bronze Delta → Silver Delta → Gold 1 minute
+Historique Delta + Gold streaming → Gold unifié avec provenance
+Gold → Isolation Forest / MiniBatch K-Means / règles → alertes Delta et Kafka
+Gold historique → Random Forest Spark MLlib → prévision à +5 min → suivi
+```
 
-A Big Data platform for monitoring Binance Spot markets
-using historical and real-time transactions.
+- [Prise en main et limites de validation](docs/delivery/README_FR.md)
+- [Streaming, récupération et vérification](README_PHASE6_COMPLETE.md)
+- [Dashboard et métriques Grafana](monitoring/README.md)
+- [Critères d’acceptation](docs/delivery/acceptance.md)
 
-## Markets
-
-- BTCUSDT
-- ETHUSDT
-
-## Main Technologies
-
-- Python
-- Apache Kafka
-- Apache Spark
-- Delta Lake
-- Spark MLlib
-- PostgreSQL
-- Apache Superset
-- Grafana
-- Docker Compose
-
-## Main Features
-
-- Historical data ingestion (12 months).
-- Real-time WebSocket ingestion.
-- Batch and streaming processing.
-- Bronze, Silver and Gold architecture.
-- Statistical anomaly detection.
-- Random Forest volatility forecasting.
-- Interactive dashboards.
-
-## Project Status
-
-Under development.
+Une alerte décrit une anomalie observée. Le Random Forest estime une volatilité future élevée : ses probabilités ne sont pas calibrées. Les rejeux sont identifiés comme historiques et aucune donnée de marché inventée n’est utilisée.
 
 # Historical anomaly detection (Phases 4–5)
 
